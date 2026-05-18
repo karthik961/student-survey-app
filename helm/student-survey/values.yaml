@@ -1,0 +1,40 @@
+frontend:
+  image:
+    repository: kprudhiv/student-survey-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  service:
+    type: LoadBalancer
+    port: 80
+  env:
+    agentUrl: "http://student-survey-agent-service:8100"
+    backendUrl: "http://student-survey-backend-service:8000"
+
+backend:
+  image:
+    repository: kprudhiv/student-survey-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 8000
+
+agent:
+  image:
+    repository: kprudhiv/student-survey-agent
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 8100
+  env:
+    openaiModel: "gpt-4o-mini"
+
+database:
+  url: "mysql+pymysql://admin:Karthik123$@student-survey-db.cgpdift2i5tm.us-east-1.rds.amazonaws.com:3306/studentdb"
+
+secrets:
+  openaiApiKey: ""

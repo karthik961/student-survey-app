@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.egg-info/
+
+# Node / React
+node_modules/
+build/
+dist/
+
+# Environment & Secrets (CRITICAL — never push these)
+.env
+.env.local
+.env.production
+*.env
+
+# Docker
+*.tar
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# SQLite (local dev DB — exclude if you don't want it pushed)
+*.db
+*.sqlite

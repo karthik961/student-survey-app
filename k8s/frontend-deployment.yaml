@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: survey-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: survey-frontend
+  template:
+    metadata:
+      labels:
+        app: survey-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: kprudhiv/student-survey-frontend:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: BACKEND_HOST
+              value: "survey-backend-service"
+            - name: BACKEND_PORT
+              value: "8000"
+            - name: AGENT_HOST
+              value: "survey-agent-service"
+            - name: AGENT_PORT
+              value: "8100"

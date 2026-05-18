@@ -1,0 +1,31 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  agent:
+    build: ./agent
+    ports:
+      - "8100:8100"
+    environment:
+      - BACKEND_URL=http://backend:8000
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    environment:
+      - BACKEND_HOST=backend
+      - BACKEND_PORT=8000
+      - AGENT_HOST=agent
+      - AGENT_PORT=8100
+    depends_on:
+      - backend
+      - agent
+    restart: unless-stopped

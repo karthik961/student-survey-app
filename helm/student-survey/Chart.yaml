@@ -1,0 +1,6 @@
+apiVersion: v2
+name: student-survey
+description: Helm chart for Student Survey full stack app
+type: application
+version: 0.1.0
+appVersion: "1.0"

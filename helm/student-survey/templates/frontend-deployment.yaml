@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-frontend
+  labels:
+    app: {{ .Release.Name }}-frontend
+spec:
+  replicas: {{ .Values.frontend.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-frontend
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: "{{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}"
+          imagePullPolicy: {{ .Values.frontend.image.pullPolicy | default "IfNotPresent" }}
+          ports:
+            - containerPort: 80
+          env:
+            - name: BACKEND_HOST
+              value: "{{ .Release.Name }}-backend-service"
+            - name: BACKEND_PORT
+              value: "{{ .Values.backend.service.port }}"
+            - name: AGENT_HOST
+              value: "{{ .Release.Name }}-agent-service"
+            - name: AGENT_PORT
+              value: "{{ .Values.agent.service.port }}"

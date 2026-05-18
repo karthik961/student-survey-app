@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-agent-service
+spec:
+  selector:
+    app: {{ .Release.Name }}-agent
+  ports:
+    - protocol: TCP
+      port: {{ .Values.agent.service.port }}
+      targetPort: 8100
+  type: {{ .Values.agent.service.type }}

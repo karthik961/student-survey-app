@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: survey-agent
+  labels:
+    app: survey-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: survey-agent
+  template:
+    metadata:
+      labels:
+        app: survey-agent
+    spec:
+      containers:
+        - name: agent
+          image: kprudhiv/student-survey-agent:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8100
+          env:
+            - name: BACKEND_URL
+              value: "http://survey-backend-service:8000"
+            - name: MCP_URL
+              value: "http://survey-backend-service:8000/mcp/"
+            - name: OPENAI_MODEL
+              value: "gpt-4o-mini"
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: survey-secret
+                  key: OPENAI_API_KEY
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8100
+            initialDelaySeconds: 5
+            periodSeconds: 10
